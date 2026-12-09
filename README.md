@@ -2,6 +2,10 @@
 
 **Colby College - CS330: Real-World Database Design, Development, and Deployment**  
 
+## Purpose of This Repository
+
+This repository provides the SQL scripts needed to **recreate the Colby Access database schema in MySQL**. It is intended for course review and for anyone who wants to set up the same database structure locally. The scripts define the database, its tables, and their relationships; they do not include the team's collected campus data or a running website.
+
 ## Project Overview
 
 Colby Access is a database project designed to organize accessibility and inclusivity information about buildings on Colby College's campus. Inspired by accessibility guides such as AccessAble, the database is intended to support a website where prospective students, families, and other visitors can look up building-specific information before navigating campus.
@@ -32,7 +36,7 @@ The schema contains nine tables:
 
 The schema uses foreign keys to connect facilities to buildings. `media_asset` has nullable foreign keys for several feature types, allowing an asset record to reference the relevant building or facility.
 
-## Setup
+## Recreate the Database
 
 **Requirements:** MySQL Server and a MySQL client, such as MySQL Workbench.
 
@@ -40,7 +44,8 @@ The schema uses foreign keys to connect facilities to buildings. `media_asset` h
 2. Connect to your MySQL server.
 3. Run `create-colbyaccess.sql` to create and select the database.
 4. Run `create-colbyaccess-schema-tables.sql` to create the tables.
-5. Once data has been added, run the statements in `example-query.sql` to inspect records and test a sample join.
+5. Optionally insert your own records into the tables.
+6. Once records have been added, run `example-query.sql` to inspect data and try the sample join. The example query requires the column-name correction noted below.
 
 From a terminal with the MySQL client installed, the first two scripts can also be run in order:
 
@@ -49,7 +54,7 @@ mysql -u YOUR_USERNAME -p < create-colbyaccess.sql
 mysql -u YOUR_USERNAME -p < create-colbyaccess-schema-tables.sql
 ```
 
-**Note:** The supplied SQL scripts create the database and tables but do not insert sample data. Queries will return no rows until records are populated.
+**Important:** These scripts recreate the **structure only**, not a copy of our populated database. No `INSERT` statements or sample records are included, so the `SELECT` statements will return no rows until data is added. The creation scripts are intended to be run on a fresh database; rerunning them without dropping existing objects can cause “already exists” errors.
 
 ## Example Query
 
@@ -57,6 +62,6 @@ mysql -u YOUR_USERNAME -p < create-colbyaccess-schema-tables.sql
 
 **Known issue:** The example query references `building_parking_lot.distance_in_ft`, while the table definition uses `distance_in_miles`. These column names must be made consistent before that query will execute successfully.
 
-## Project Scope
+## Scope of the Shared Files
 
-The database is intended as the backend for a campus accessibility guide. Future development could include a web interface, additional campus buildings, more detailed facility information, and testing with prospective users. The current repository contains the SQL schema and an example query, not a complete web application.
+These files are provided to let the instructor recreate and inspect our relational database design. The broader Colby Access project envisions using this database as the backend for a campus accessibility guide. This repository does **not** contain the collected building records, hosted photos, or a complete web application.
