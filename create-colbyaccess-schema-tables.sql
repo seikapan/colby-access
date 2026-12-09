@@ -40,7 +40,7 @@ CREATE TABLE parking_lot (
 CREATE TABLE building_parking_lot (
     building_id INT NOT NULL,
     parking_lot_id INT NOT NULL,
-    distance_in_miles DECIMAL(5, 2) NOT NULL,
+    distance_in_feet DECIMAL(5, 2) NOT NULL,
     path_notes TEXT NOT NULL,
     PRIMARY KEY (building_id, parking_lot_id),
     FOREIGN KEY (building_id) REFERENCES building(building_id),
